@@ -1,4 +1,19 @@
 services:
+  gateway.api:
+    image: mcr.microsoft.com/dotnet/aspnet:8.0
+    container_name: gateway-api
+    build:
+      context: .
+      dockerfile: Gateway.API/Dockerfile
+    ports:
+      - "5000:80"
+    depends_on:
+      - auth.api
+      - catalog.api
+      - basket.api
+      - inventory.api
+      - order.api
+      - payment.api 
   postgres-order:
     image: postgres
     container_name: postgres-order
